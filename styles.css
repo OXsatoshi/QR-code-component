@@ -1,0 +1,122 @@
+/* 1. Use a more-intuitive box-sizing model */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+*:not(dialog) {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    interpolate-size: allow-keywords;
+  }
+}
+
+body {
+  min-height: 100vh;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  --slat-900: #1f314f;
+  --slat-500: #68778d;
+  --slat-300: #d5e1ef;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--slat-300);
+  margin-block: auto;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+p {
+  text-wrap: pretty;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance;
+}
+
+/*
+  10. Create a root stacking context
+*/
+#root,
+#__next {
+  isolation: isolate;
+}
+@font-face {
+  font-family: outfit;
+  src: url(../Outfit/Outfit-VariableFont_wght.ttf);
+}
+
+main {
+  font-family: outfit;
+  padding: 20px;
+  max-width: 80%;
+  text-align: center;
+  background-color: white;
+  border-radius: 14px;
+}
+main h1 {
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+main p {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.4;
+  max-width: 66ch;
+}
+main img {
+  margin-inline: auto;
+  border-radius: 14px;
+}
+main :not(img) {
+  margin-block: 14px;
+}
+@media (width>=375px) {
+  main img {
+    max-height: 40vh;
+  }
+  main h1,
+  main p {
+    max-width: 20ch;
+    margin-inline: auto;
+  }
+  main p {
+    max-width: 25ch;
+    margin-inline: auto;
+  }
+}
